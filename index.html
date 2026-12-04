@@ -350,6 +350,14 @@ html.ready .card,html.ready [class*=card]{animation:none!important}
 .hero .in .btn.g{margin:8px 0 0;width:100%}
 .hero.np{min-height:190px}.hero.np .himg{display:none}
 .hdots{top:auto;bottom:12px;z-index:3}
+
+/* ===== rank badges v2 ===== */
+#r3{padding-top:4px}
+#r3 .card::before{content:attr(data-rk);position:absolute;top:10px;inset-inline-start:10px;inset-inline-end:auto;z-index:6;min-width:38px;height:38px;padding:0 8px;box-sizing:border-box;display:grid;place-items:center;border-radius:99px;font-size:20px;font-weight:900;line-height:1;color:var(--on);-webkit-text-stroke:0;background:linear-gradient(135deg,var(--glow),var(--p));filter:none;box-shadow:0 6px 16px rgba(0,0,0,.55),0 0 0 2px rgba(255,255,255,.9),inset 0 1.5px 0 rgba(255,255,255,.6);pointer-events:none}
+#r3 .card:nth-child(1)::before{background:linear-gradient(135deg,#FFE58A,#E8A820)}
+#r3 .card:nth-child(2)::before{background:linear-gradient(135deg,#F7F8FB,#AEB6C6)}
+#r3 .card:nth-child(3)::before{background:linear-gradient(135deg,#F6C192,#B9702F)}
+#r3 .card:not([data-rk])::before{display:none}
 </style>
 <script>
 (function(){
@@ -1150,6 +1158,10 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 <script>
 (function(){var tm=0;window.rq=function(){clearTimeout(tm);tm=setTimeout(function(){requestAnimationFrame(function(){render()})},90)};
 setTimeout(function(){document.documentElement.classList.add("ready")},3500)})();
+</script>
+<script>
+(function(){var D="٠١٢٣٤٥٦٧٨٩";function rk(){var c=document.querySelectorAll("#r3 .card");for(var i=0;i<c.length;i++)c[i].setAttribute("data-rk",String(i+1).replace(/\d/g,function(d){return D[d]}))}
+var _r=render;render=function(){var r=_r.apply(this,arguments);try{rk()}catch(e){}return r};rk()})();
 </script>
 </body>
 </html>
