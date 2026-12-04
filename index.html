@@ -261,7 +261,84 @@ html.ios #gate .gmain,html.ios #gate .gor,html.ios #gate .gst{display:none}
 #gate .gstep .tx b{color:#F5B83D;direction:ltr;unicode-bidi:isolate}
 #gate .lock{width:34px;height:34px;margin:20px auto 0;opacity:.55;filter:none}
 #gate .gnote{margin-top:10px}
+
+/* ===== iOS 27 · Liquid Glass ===== */
+html,body{font-family:-apple-system,"SF Pro Rounded","SF Pro Text",system-ui,Tahoma,"Noto Naskh Arabic",sans-serif}
+:root{--glass:rgba(255,255,255,.13);--hl:inset 0 1.5px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(255,255,255,.11)}
+.glass,.item{background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.07));border:0;border-radius:26px;-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);box-shadow:var(--hl),0 10px 30px rgba(0,0,0,.28)}
+.grp{border-radius:30px}
+svg.ic{width:1.1em;height:1.1em;vertical-align:-.2em;display:inline-block;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+svg.ic.f{fill:currentColor;stroke:none}
+svg.ic-heart.f{color:#ff453a}svg.ic-thumb{color:#4da3ff}svg.ic-wow{color:#ffd60a}svg.ic-star{color:#ffd60a}
+svg.ic+*{margin-inline-start:0}
+.btn{border-radius:99px;padding:13px 24px;display:inline-flex;align-items:center;gap:8px;justify-content:center;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),0 8px 24px rgba(var(--rgb),.45);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.btn:active{transform:scale(.94)}
+.btn.g{background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.08));-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);border:0;box-shadow:var(--hl)}
+.hero{border-radius:38px;box-shadow:0 20px 50px -10px rgba(var(--rgb),.5),inset 0 0 0 1px rgba(255,255,255,.14)}
+.hero .in{background:linear-gradient(transparent,rgba(5,5,10,.85));padding:18px}
+#lang{width:44px;height:44px;padding:0!important;border-radius:50%;display:grid;place-items:center;font-size:20px!important}
+#q{border:0;border-radius:99px;background:rgba(255,255,255,.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9b0c4' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E") no-repeat right 16px center/20px;box-shadow:var(--hl);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px)}
+#q{padding:12px 46px 12px 18px}html[dir=ltr] #q{background-position:left 16px center;padding:12px 18px 12px 46px}
+/* posters */
+.card.fc .fp{border:0;border-radius:32px;background-size:cover;background-position:center;box-shadow:0 22px 40px -14px rgba(0,0,0,.8),0 2px 6px rgba(0,0,0,.4);transition:transform .45s cubic-bezier(.2,1.3,.4,1),box-shadow .3s}
+.card.fc .fp::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:4;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 2px 0 rgba(255,255,255,.4),inset 0 -30px 40px -30px rgba(0,0,0,.5);background:linear-gradient(125deg,rgba(255,255,255,.22) 0%,transparent 28%)}
+.card.fc:active .fp{transform:scale(.95)}
+.card.fc.act .fp{transform:translateY(-4px) scale(1.015);box-shadow:0 26px 50px -12px rgba(var(--rgb),.5),0 2px 6px rgba(0,0,0,.4)}
+.card.fc .ftt{text-align:center;font-size:15px;margin-top:12px}
+.card.fc .fgn{display:table;margin:6px auto 0;padding:3px 11px;border-radius:99px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);max-width:90%}
+.card.fc .rx{z-index:5;bottom:12px;right:12px;border:0;background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.1));-webkit-backdrop-filter:blur(22px) saturate(200%);backdrop-filter:blur(22px) saturate(200%);box-shadow:var(--hl),0 4px 14px rgba(0,0,0,.3)}
+.card.fc .rx.on{background:linear-gradient(160deg,rgba(var(--rgb2),.7),rgba(var(--rgb),.45))}
+.rx .em{align-items:center}.rx .em b{display:flex;margin-inline-end:-1px}
+.grid .card.fc .pb,.card.fc .pb{border:0;color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,.1));-webkit-backdrop-filter:blur(22px) saturate(200%);backdrop-filter:blur(22px) saturate(200%);box-shadow:var(--hl)}
+.grid .card.fc .pb{z-index:5}
+.pb,.play,#pp{display:inline-flex;align-items:center;justify-content:center}
+.eo>*,.av *{pointer-events:none}
+.eo{display:grid;place-items:center;width:58px;height:58px;padding:0;border-radius:50%;overflow:hidden;background:none}
+.eo.on{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--glow);background:none}
+.ag{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}
+.ag svg{width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.av{overflow:hidden}.item b .ag{width:40px;height:40px}
+#nav{-webkit-backdrop-filter:blur(34px) saturate(210%);backdrop-filter:blur(34px) saturate(210%);box-shadow:var(--hl),0 18px 40px rgba(0,0,0,.45)}
 </style>
+<script>
+(function(){
+var P={play:['f','M8 5.5v13l11-6.5z'],plus:['','M12 5v14M5 12h14'],check:['','M5 12.5l4.5 4.5L19 7.5'],
+star:['f','M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z'],
+heartO:['','M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.4a4.3 4.3 0 017.5 2.4C19.5 15.4 12 20 12 20z'],
+heart:['f','M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.4a4.3 4.3 0 017.5 2.4C19.5 15.4 12 20 12 20z'],
+search:['','<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'],
+globe:['','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'],
+image:['','<rect x="3.5" y="5" width="17" height="14" rx="3.5"/><circle cx="9" cy="10" r="1.5"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/>'],
+x:['','M6 6l12 12M18 6L6 18'],
+camera:['','<path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/>'],
+trash:['','M5 7h14M9.5 7V4.5h5V7M7 7l.8 12h8.4L17 7'],
+pencil:['','M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19z'],
+dl:['','M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19.5h14'],
+share:['','M12 15V4M8 8l4-4 4 4M6 11H5v9h14v-9h-1'],
+drop:['','M12 3.5s6 6 6 10.5a6 6 0 01-12 0C6 9.5 12 3.5 12 3.5z'],
+eye:['','<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>'],
+thumb:['','M7 11v9H4v-9zM7 11l4-7c1.5 0 2.5 1 2 2.7L12.5 10H19a1.8 1.8 0 011.7 2.3l-1.6 6A2 2 0 0117.2 20H7'],
+wow:['','<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><ellipse cx="12" cy="15.2" rx="1.7" ry="2.2"/>'],
+phone:['','<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>'],
+tv:['','<rect x="3" y="5" width="18" height="12" rx="3"/><path d="M8 21h8"/>'],
+user:['','<circle cx="12" cy="8.5" r="3.6"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/>'],
+pause:['f','<rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/>']};
+var M={'▶':'play','＋':'plus','✓':'check','★':'star','♡':'heartO','❤':'heart','🔍':'search','🌐':'globe','🖼':'image','✕':'x','📷':'camera','🗑':'trash','✎':'pencil','✏':'pencil','💾':'dl','⬇':'dl','⬆':'share','🎨':'drop','👁':'eye','👍':'thumb','😮':'wow','🤖':'phone','📺':'tv','🙂':'user','❚❚':'pause'};
+var RE=/❚❚|[▶＋✓★♡❤🔍🌐🖼✕📷🗑✎✏💾⬇⬆🎨👁👍😮🤖📺🙂][\uFE0E\uFE0F]?/gu;
+function svg(n){var d=P[n],b=d[1].charAt(0)=='<'?d[1]:'<path d="'+d[1]+'"/>';return '<svg class="ic ic-'+n+' '+d[0]+'" viewBox="0 0 24 24" aria-hidden="true">'+b+'</svg>'}
+function fix(n){
+ if(n.nodeType==3){if(!RE.test(n.nodeValue)){RE.lastIndex=0;return}RE.lastIndex=0;var p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE)$/.test(p.nodeName))return;
+  var h=n.nodeValue.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(RE,function(m){return svg(M[m.replace(/[\uFE0E\uFE0F]/gu,'')])});
+  var s=document.createElement('span');s.style.display='contents';s.innerHTML=h;p.replaceChild(s,n)}
+ else if(n.nodeType==1&&!/^(SCRIPT|STYLE|TEXTAREA|SVG|svg)$/.test(n.nodeName)){for(var c=n.firstChild,x;c;c=x){x=c.nextSibling;fix(c)}}}
+function go(){var q=false;new MutationObserver(function(ms){if(q)return;q=true;requestAnimationFrame(function(){ms.forEach(function(m){if(m.type=='characterData')fix(m.target);else m.addedNodes.forEach(fix)});q=false})}).observe(document.body,{childList:true,subtree:true,characterData:true});
+fix(document.body)}
+if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
+var AG=[['#ff9f0a','#ff375f','user'],['#ffd60a','#ff9f0a','star'],['#0a84ff','#5e5ce6','bolt'],['#ff375f','#bf5af2','heartO'],['#5e5ce6','#0a84ff','moon'],['#30d158','#0a84ff','film'],['#ff9f0a','#ff453a','crown'],['#ffd60a','#30d158','sun'],['#bf5af2','#ff375f','gem'],['#64d2ff','#30d158','leaf'],['#ff453a','#ff9f0a','flame'],['#8e8e93','#48484a','tv']];
+var IP={bolt:'M13 3L5 13.5h6L10 21l8-10.5h-6z',moon:'M19 14.5A7.5 7.5 0 019.5 5a7.5 7.5 0 109.5 9.5z',film:'<rect x="4" y="5" width="16" height="14" rx="3"/><path d="M10.5 9.5v5l4-2.5z"/>',crown:'M4 18h16M5 18L4 8l5 4 3-6 3 6 5-4-1 10',sun:'<circle cx="12" cy="12" r="3.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',gem:'M7 4h10l4 5-9 11L3 9z M3 9h18',leaf:'M5 19c0-8 5-14 14-14 0 9-6 14-14 14zM5 19c3-5 6-8 10-10',flame:'M12 3c1 4 5 6 5 11a5 5 0 01-10 0c0-2 1-3 2-4 .3 1.5 1 2 2 2-1-3 0-6 1-9z'};
+window.avSp=function(k){var a=AG.filter(function(g,i){return 'av'+i==k})[0]||AG[0],n=a[2],d=P[n]?P[n][1]:IP[n],b=d.charAt(0)=='<'?d:'<path d="'+d+'"/>';return '<span class="ag" style="background:linear-gradient(135deg,'+a[0]+','+a[1]+')"><svg viewBox="0 0 24 24" aria-hidden="true">'+b+'</svg></span>'};
+})();
+</script>
 </head>
 <body>
 <div id="spl"><div class="wm big"><b>چاو</b><i>TV</i></div></div>
@@ -304,12 +381,12 @@ setTimeout(hideSpl,5000);</script>
 </div>
 
 <div class="view" id="search">
-  <input id="q" placeholder="🔍 گەڕان بە ناوی فیلم، ئەکتەر، دەرهێنەر...">
+  <input id="q" placeholder="گەڕان بە ناوی فیلم، ئەکتەر، دەرهێنەر...">
   <div class="chips" id="chips"></div><h3 id="sT">هەموو فیلمەکان</h3><div class="grid" id="grid"></div>
 </div>
 
 <div class="view" id="films"><h3>فیلمەکان</h3><div class="grid" id="all"></div></div>
-<div class="view" id="favs"><h3>دڵخوازەکان ❤️</h3><div class="grid" id="fg"></div></div>
+<div class="view" id="favs"><h3>دڵخوازەکان</h3><div class="grid" id="fg"></div></div>
 
 <div class="view" id="prof">
   <div class="pcover" id="pcov"><div class="pbg" id="pbg"></div><button class="bgbtn" id="bgBtn" aria-label="background">🖼</button><button class="bgbtn rm" id="bgRm" style="display:none">✕</button><input type="file" id="bgFile" accept="image/*" hidden><div class="av" id="pAv">🙂</div><p id="pName" style="text-align:center;font-weight:700;font-size:18px">میوان</p><div class="stats" id="pst"></div></div>
@@ -381,7 +458,7 @@ setTimeout(hideSpl,5000);</script>
   <div class="pad"><button class="btn" id="pAdd" style="width:100%;margin-top:6px">＋ پڕۆفایلی نوێ</button></div>
   <div id="pform" style="display:none">
     <h3>ناوەکەت</h3><input id="pn" maxlength="20" placeholder="ناوی پڕۆفایل">
-    <h3>وێنەی پڕۆفایل</h3><div class="av" id="pprev">🙂</div><div class="pad" style="text-align:center"><button class="btn g" id="pPhoto" style="margin:0">📷 وێنە لە گەلەری</button><input type="file" id="pFile" accept="image/*" hidden></div><div id="pe" style="margin-top:12px"></div>
+    <h3>وێنەی پڕۆفایل</h3><div class="av" id="pprev"></div><div class="pad" style="text-align:center"><button class="btn g" id="pPhoto" style="margin:0">📷 وێنە لە گەلەری</button><input type="file" id="pFile" accept="image/*" hidden></div><div id="pe" style="margin-top:12px"></div>
     <div class="pad" style="margin-top:18px"><button class="btn" id="pSave">پاشەکەوتکردن</button><button class="btn g" id="pCancel">پاشگەزبوونەوە</button></div>
   </div>
 </div>
@@ -463,7 +540,7 @@ function show(v){[].forEach.call(document.querySelectorAll(".view"),function(x){
 $("nav").onclick=function(e){var b=e.target.closest("button");if(b)show(b.dataset.v)};
 function open_(i){cur=i;var m=M[i];var pst=m[7];$("cv").style.cssText="";$("cbg").style.cssText=bg(i);$("cimg").style.display=pst?"block":"none";if(pst)$("cimg").src=pst;else $("cimg").removeAttribute("src");$("cv").classList.toggle("np",!pst);$("dT").textContent=m[0];
  $("dM").innerHTML="<b>★ "+m[4]+"</b><span>"+m[2]+"</span><span>"+m[3]+"</span><span>"+m[1]+"</span><span>"+m[5]+"</span><span>👁 "+Math.max(0,(VW[m[9]]||{}).n||0)+" بینەر</span>";
- $("dD").textContent=m[6];$("pl").style.display="none";$("pp").textContent="▶";$("pg").style.width="0";
+ $("dD").textContent=m[6];$("pl").style.display="none";$("pp").textContent="▶";$("pp").dataset.p="0";$("pg").style.width="0";
  $("dFav").textContent=fav[i]?"❤️ لە دڵخوازەکان":"♡ دڵخواز";
  $("sim").innerHTML=ids.filter(function(x){return x!=i}).slice(0,4).map(card).join("");
  $("det").classList.add("on");$("det").scrollTop=0}
@@ -472,7 +549,7 @@ $("bk").onclick=function(){$("det").classList.remove("on");clearInterval(t)};
 var t;
 function play(){$("pl").style.display="flex";0}
 $("dPlay").onclick=play;$("hPlay").onclick=function(e){e.stopPropagation();open_(heroI);play()};
-$("pp").onclick=function(){var on=$("pp").textContent=="▶";$("pp").textContent=on?"❚❚":"▶";clearInterval(t);
+$("pp").onclick=function(){var on=$("pp").dataset.p!="1";$("pp").dataset.p=on?"1":"0";$("pp").textContent=on?"❚❚":"▶";clearInterval(t);
  if(on){var w=parseFloat($("pg").style.width)||0;t=setInterval(function(){w=Math.min(100,w+1);$("pg").style.width=w+"%"},300)}};
 function tf(i){fav[i]=!fav[i];try{localStorage.setItem("chawFav_"+curP,JSON.stringify(fav))}catch(e){}render()}
 $("dFav").onclick=function(){tf(cur);$("dFav").textContent=fav[cur]?"❤️ لە دڵخوازەکان":"♡ دڵخواز"};
@@ -482,18 +559,18 @@ $("dSh").onclick=function(){var m=M[cur];if(!m)return;
  if(navigator.share)navigator.share({title:m[0],text:m[0]+" — چاو تیڤی",url:location.href}).catch(function(){});
  else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){toast("بەستەر کۆپی کرا")}).catch(function(){})}
  else toast(location.href)};
-var P=[],curP="",editId=null,selAv="🙂",selImg="",AVS=["🙂","😎","🦁","🐯","🦅","🐺","🌸","🔥","⭐","🎬","👑","🌙"];
+var P=[],curP="",editId=null,selAv="av0",selImg="",AVS=["av0","av1","av2","av3","av4","av5","av6","av7","av8","av9","av10","av11"];
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function sv(){try{localStorage.setItem("chawProfiles",JSON.stringify(P));localStorage.setItem("chawCur",curP)}catch(e){}}
 function loadProf(){try{P=JSON.parse(localStorage.getItem("chawProfiles"))||[];curP=localStorage.getItem("chawCur")||""}catch(e){}
  if(!P.some(function(p){return p.id==curP}))curP=P.length?P[0].id:""}
 function cp(){return P.filter(function(p){return p.id==curP})[0]}
 var dl={};function loadFav(){dl={};try{dl=JSON.parse(localStorage.getItem("chawDl_"+curP))||{}}catch(e){}fav={};try{fav=JSON.parse(localStorage.getItem("chawFav_"+curP))||{}}catch(e){}}
-function avH(p){return p&&p.img?'<img class="pimg" src="'+p.img+'">':p?p.av:"🙂"}
+function avH(p){return p&&p.img?'<img class="pimg" src="'+p.img+'">':avSp(p?p.av:"")}
 function renderProf(){var p=cp();$("pAv").innerHTML=avH(p);$("pName").textContent=p?p.name:"میوان";$("pEt").textContent=p?"دەستکاریکردنی پڕۆفایل":"دروستکردنی پڕۆفایل"}
 function renderPL(){$("pll").innerHTML=P.map(function(p){return'<div class="glass item" data-sw="'+p.id+'"><span style="display:flex;align-items:center;gap:12px;pointer-events:none"><b style="font-size:28px;font-weight:400">'+avH(p)+'</b>'+esc(p.name)+(p.id==curP?" ✓":"")+'</span><span><button class="mini" data-ed="'+p.id+'">✎</button><button class="mini" data-del="'+p.id+'">🗑</button></span></div>'}).join("")||'<div class="empty">هیچ پڕۆفایلێک نییە</div>';
  $("pAdd").style.display=P.length>=5?"none":""}
-function drawAv(){$("pprev").innerHTML=selImg?'<img class="pimg" src="'+selImg+'">':selAv;$("pe").innerHTML=AVS.map(function(a){return'<span class="eo'+(a==selAv?" on":"")+'" data-a="'+a+'">'+a+'</span>'}).join("")}
+function drawAv(){$("pprev").innerHTML=selImg?'<img class="pimg" src="'+selImg+'">':avSp(selAv);$("pe").innerHTML=AVS.map(function(a){return'<span class="eo'+(a==selAv?" on":"")+'" data-a="'+a+'">'+avSp(a)+'</span>'}).join("")}
 function openForm(id){editId=id||null;var p=P.filter(function(x){return x.id==id})[0];$("pn").value=p?p.name:"";selAv=p?p.av:AVS[0];selImg=p?(p.img||""):"";drawAv();$("pform").style.display="block"}
 function openPS(id,form){renderPL();$("pform").style.display="none";if(form)openForm(id);$("pfs").classList.add("on");$("pfs").scrollTop=0}
 $("pEdit").onclick=function(){var p=cp();openPS(p?p.id:null,true)};
@@ -522,7 +599,7 @@ var LG="ckb",LI=["ckb","en","ar","tr","fa"],LN={ckb:"کوردی سۆرانی",en
 ["نوێی ئەم هەفتەیە","New This Week","جديد هذا الأسبوع","Bu Haftanın Yenileri","جدید این هفته"],
 ["زۆر بینراوەکان","Most Watched","الأكثر مشاهدة","En Çok İzlenenler","پربازدیدترین‌ها"],
 ["فیلمی کوردی","Kurdish Films","أفلام كردية","Kürtçe Filmler","فیلم‌های کردی"],
-["🔍 گەڕان بە ناوی فیلم، ئەکتەر، دەرهێنەر...","🔍 Search film, actor, director...","🔍 ابحث عن فيلم أو ممثل أو مخرج...","🔍 Film, oyuncu, yönetmen ara...","🔍 جستجوی فیلم، بازیگر، کارگردان..."],
+["گەڕان بە ناوی فیلم، ئەکتەر، دەرهێنەر...","Search film, actor, director...","ابحث عن فيلم أو ممثل أو مخرج...","Film, oyuncu, yönetmen ara...","جستجوی فیلم، بازیگر، کارگردان..."],
 ["هەموو فیلمەکان","All Films","كل الأفلام","Tüm Filmler","همه فیلم‌ها"],
 ["هەموو","All","الكل","Tümü","همه"],
 ["ئاکشن","Action","أكشن","Aksiyon","اکشن"],
@@ -532,7 +609,7 @@ var LG="ckb",LI=["ckb","en","ar","tr","fa"],LN={ckb:"کوردی سۆرانی",en
 ["کۆمیدی","Comedy","كوميديا","Komedi","کمدی"],
 ["ماجەرا","Adventure","مغامرة","Macera","ماجراجویی"],
 ["فیلمەکان","Films","الأفلام","Filmler","فیلم‌ها"],
-["دڵخوازەکان ❤️","Favorites ❤️","المفضلة ❤️","Favoriler ❤️","علاقه‌مندی‌ها ❤️"],
+["دڵخوازەکان","Favorites","المفضلة","Favoriler","علاقه‌مندی‌ها"],
 ["هیچ فیلمێک نییە","No films","لا توجد أفلام","Film yok","فیلمی نیست"],
 ["میوان","Guest","ضيف","Misafir","مهمان"],
 ["دروستکردنی پڕۆفایل","Create profile","إنشاء ملف شخصي","Profil oluştur","ساخت پروفایل"],
@@ -852,7 +929,7 @@ $("q").oninput=doSearch;
 function dash(){var vs=0,rs=0,t=[];for(var k in VW){vs+=VW[k].n||0;rs+=VW[k].r||0;t.push([VW[k].n||0,k])}
  t.sort(function(a,b){return b[0]-a[0]});
  var top=t.slice(0,3).map(function(x){var f=M.filter(function(m){return m[9]==x[1]})[0];return f?esc(f[0])+" ("+x[0]+")":""}).filter(Boolean).join("، ")||"—";
- $("dash").innerHTML='<div class="r2">فیلم و زنجیرە<span>'+M.length+'</span></div><div class="r2">کۆی بینین<span>'+vs+'</span></div><div class="r2">کۆی ❤️<span>'+rs+'</span></div><div class="r2">بەکارهێنەر<span id="dU">…</span></div><div class="r2">زۆرترین بینراو<span>'+top+'</span></div>';
+ $("dash").innerHTML='<div class="r2">فیلم و زنجیرە<span>'+M.length+'</span></div><div class="r2">کۆی بینین<span>'+vs+'</span></div><div class="r2">کۆی دڵخواز<span>'+rs+'</span></div><div class="r2">بەکارهێنەر<span id="dU">…</span></div><div class="r2">زۆرترین بینراو<span>'+top+'</span></div>';
  if(db)db.collection("members").get().then(function(q){$("dU").textContent=q.size}).catch(function(){$("dU").textContent="—"})}
 var _ar=$("admRow").onclick;$("admRow").onclick=function(){_ar();dash()};
 if(fbOk&&db)firebase.auth().onAuthStateChanged(function(u){if(u)db.collection("members").doc(u.uid).set({t:Date.now()},{merge:true}).catch(function(){})});
@@ -868,7 +945,7 @@ $("mOn").onchange=setM;$("mSave").onclick=setM;
 render();
 })();
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=2').catch(function(){});});}
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=3').catch(function(){});});}
 /* ===== server switch + comments ===== */
 var _p4=play;play=function(){_p4();var m=M[cur];$("srv").style.display=(m&&m[8]&&m[13])?"flex":"none"};
 $("dPlay").onclick=play;
@@ -996,5 +1073,6 @@ addEventListener('scroll',req,true);addEventListener('resize',req);
 ['grid','all','fg','sim'].forEach(function(id){var e=document.getElementById(id);if(e&&window.MutationObserver)new MutationObserver(req).observe(e,{childList:true})});
 setInterval(req,900);req()})();
 </script>
+
 </body>
 </html>
