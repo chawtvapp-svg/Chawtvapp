@@ -358,6 +358,27 @@ html.ready .card,html.ready [class*=card]{animation:none!important}
 #r3 .card:nth-child(2)::before{background:linear-gradient(135deg,#F7F8FB,#AEB6C6)}
 #r3 .card:nth-child(3)::before{background:linear-gradient(135deg,#F6C192,#B9702F)}
 #r3 .card:not([data-rk])::before{display:none}
+
+/* ===== profile v2 ===== */
+.pcover .stats{display:none}
+.pstats{display:flex;gap:10px;margin:-6px 16px 4px;position:relative;z-index:2}
+.pstats div{flex:1;text-align:center;padding:13px 6px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.06));box-shadow:var(--hl)}
+.pstats b{display:block;font-size:24px;font-weight:800;line-height:1.2;color:var(--glow)}.pstats span{font-size:12px;color:var(--m)}
+.qa{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;background:none!important;overflow:visible!important;margin:12px 16px!important}
+.qa .r2{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;min-height:92px;padding:16px;border:0;border-radius:26px;background:var(--card);box-shadow:var(--hl);font-weight:700;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.qa .r2:active{transform:scale(.95)}
+.qa .r2>span:not(:has(b)){display:none}
+.qa .r2::before{content:"";flex:none;width:38px;height:38px;border-radius:14px;background:var(--ic) center/21px no-repeat,linear-gradient(135deg,var(--glow),var(--p));box-shadow:0 6px 14px rgba(var(--rgb),.35)}
+.qa .r2 b{font-weight:700!important}
+#aItem{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1205' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8.5' r='3.6'/%3E%3Cpath d='M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6'/%3E%3C/svg%3E")}
+#pEdit{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1205' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19z'/%3E%3C/svg%3E")}
+#pList{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1205' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 8h12M16 5l3 3-3 3M17 16H5M8 13l-3 3 3 3'/%3E%3C/svg%3E")}
+#admRow{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1205' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E")}
+#pList,#admRow{grid-column:1/-1;flex-direction:row!important;align-items:center!important;min-height:0!important}
+.seg{display:flex;padding:3px;border-radius:99px;background:rgba(255,255,255,.1);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.seg button{border:0;background:none;color:var(--m);padding:7px 18px;border-radius:99px;font:inherit;font-size:14px;font-weight:700;transition:all .25s}
+.seg button.on{background:var(--p);color:var(--on);box-shadow:0 3px 10px rgba(var(--rgb),.45)}
+.pfoot{text-align:center;color:var(--m);font-size:12px;padding:20px 0 6px;opacity:.7}
 </style>
 <script>
 (function(){
@@ -449,28 +470,28 @@ setTimeout(hideSpl,5000);</script>
 
 <div class="view" id="prof">
   <div class="pcover" id="pcov"><div class="pbg" id="pbg"></div><button class="bgbtn" id="bgBtn" aria-label="background">🖼</button><button class="bgbtn rm" id="bgRm" style="display:none">✕</button><input type="file" id="bgFile" accept="image/*" hidden><div class="av" id="pAv">🙂</div><p id="pName" style="text-align:center;font-weight:700;font-size:18px">میوان</p><div class="stats" id="pst"></div></div>
-  <div class="grp">
+  <div class="pstats" id="pst2"></div>
+  <div class="grp qa">
     <div class="r2" id="aItem"><b id="aEt" style="font-weight:400">چوونە ژوورەوە / دروستکردنی ئەکاوەنت</b><span>›</span></div>
     <div class="r2" id="pEdit"><b id="pEt" style="font-weight:400">دروستکردنی پڕۆفایل</b><span>›</span></div>
     <div class="r2" id="pList">پڕۆفایلەکان و گۆڕین<span>›</span></div>
     <div class="r2" id="admRow" style="display:none">زیادکردنی فیلم<span>›</span></div>
   </div>
   <div class="grp">
-    <div class="r2">دۆخی تاریک<label class="sw"><input type="checkbox" id="swDark"><i></i></label></div>
-    <div class="r2">دۆخی ڕووناک<label class="sw"><input type="checkbox" id="swLight"><i></i></label></div>
+    <div class="r2">دۆخی ڕووکار<div class="seg" id="seg"><button data-d="1">تاریک</button><button data-d="0">ڕووناک</button></div></div>
+    <div style="display:none"><input type="checkbox" id="swDark"><input type="checkbox" id="swLight"></div>
     <div class="r2">ئاگادارکردنەوە<label class="sw"><input type="checkbox" id="swNot"><i></i></label></div>
     <div class="r2">لێدانی خۆکار<label class="sw"><input type="checkbox" id="swAuto"><i></i></label></div>
   </div>
   <div class="grp"><div class="r2" style="border:0">ڕەنگی ئەپەکە</div><div class="sws" id="sws"></div></div>
   <div class="grp">
-    <div class="r2">مێژووی تەماشاکردن<span>›</span></div>
-    <div class="r2">پلانی بەشداری (VIP)<span>›</span></div>
-    <div class="r2">پاراستن بە PIN<span>›</span></div>
+    <div class="r2" id="clrCW">پاککردنەوەی بەردەوامبوون لە بینین<span>›</span></div>
     <div class="r2" id="lgItem">زمان<span id="lgName">کوردی سۆرانی</span></div>
   </div>
   <h3>لیستەکەم</h3><div class="row" id="pf1"></div>
   <h3>داگرتنەکان</h3><div class="row" id="pf2"></div>
   <h3>زنجیرە و فیلمەکان</h3><div class="row" id="pf3"></div>
+  <div class="pfoot">چاو تیڤی · وەشانی ٢</div>
 </div>
 
 <div class="sheet" id="det">
@@ -1162,6 +1183,17 @@ setTimeout(function(){document.documentElement.classList.add("ready")},3500)})()
 <script>
 (function(){var D="٠١٢٣٤٥٦٧٨٩";function rk(){var c=document.querySelectorAll("#r3 .card");for(var i=0;i<c.length;i++)c[i].setAttribute("data-rk",String(i+1).replace(/\d/g,function(d){return D[d]}))}
 var _r=render;render=function(){var r=_r.apply(this,arguments);try{rk()}catch(e){}return r};rk()})();
+</script>
+<script>
+(function(){var D="٠١٢٣٤٥٦٧٨٩";function K(n){return String(n).replace(/\d/g,function(d){return D[d]})}
+function pst(){var e=$("pst2");if(!e)return;var f=0,d=0,k;for(k in fav)if(fav[k])f++;for(k in dl)if(dl[k])d++;
+ e.innerHTML='<div><b>'+K(M.length)+'</b><span>فیلم</span></div><div><b>'+K(f)+'</b><span>لیستەکەم</span></div><div><b>'+K(d)+'</b><span>داگراو</span></div>'}
+function seg(){var b=document.querySelectorAll("#seg button");for(var i=0;i<b.length;i++)b[i].classList.toggle("on",(b[i].dataset.d=="1")==!!st.dark)}
+var _a=applySet;applySet=function(){_a.apply(this,arguments);seg()};
+document.getElementById("seg").onclick=function(e){var b=e.target.closest("button");if(!b)return;st.dark=b.dataset.d=="1";applySet()};
+document.getElementById("clrCW").onclick=function(){if(confirm("بەردەوامبوون لە بینین پاک بکرێتەوە؟")){try{localStorage.removeItem(pk())}catch(e){}render();toast("پاککرایەوە")}};
+var _r=render;render=function(){var r=_r.apply(this,arguments);try{pst()}catch(e){}return r};
+pst();seg()})();
 </script>
 </body>
 </html>
