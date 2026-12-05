@@ -8,6 +8,20 @@
 <link rel="apple-touch-icon" sizes="180x180" href="chaw-180-v2.png">
 <link rel="icon" type="image/png" href="chaw-192-v2.png">
 <meta name="theme-color" content="#050507">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin>
+<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin>
+<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin>
+<script>
+/* ڕەنگی هەڵبژێردراو لە یەکەم چرکەوە (بێ فلاشی زەرد->شین) */
+try{var s=JSON.parse(localStorage.getItem("chawSet"));if(s){var h=String(s.theme||"").replace("#",""),n=parseInt(h,16);
+if(h.length==6&&!isNaN(n)){var c=[n>>16&255,n>>8&255,n&255],m=function(a,t,k){return a.map(function(v){return Math.round(v+(t-v)*k)})},
+d=s.dark!==false,g=d?m(c,255,.45):m(c,0,.35),x=document.documentElement.style,l=.299*c[0]+.587*c[1]+.114*c[2];
+x.setProperty("--p","rgb("+c+")");x.setProperty("--glow","rgb("+g+")");x.setProperty("--rgb",c.join(","));
+x.setProperty("--rgb2",m(c,255,.35).join(","));x.setProperty("--bg2","rgb("+m(c,0,.7)+")");x.setProperty("--on",l>150?"#1a1205":"#fff")}
+if(s.dark===false)document.documentElement.classList.add("light")}}catch(e){}
+</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="چاو تیڤی">
@@ -836,7 +850,7 @@ $("bk").addEventListener("click",stopV);
 function loadRemote(sn){remote=[];sn.forEach(function(d){var x=d.data();
  remote.push([x.title||"",cl(x.genre),cl(x.year),cl(x.duration),cl(x.rating),cl(x.lang),x.synopsis||"",x.poster||"",x.video||"",d.id,cl(x.type)||"فیلم",cl(x.rt),cl(x.mc),x.video2||""])});
  M=remote;ids=M.map(function(_,i){return i});rq();drawFL();hideSpl()}
-if(fbOk&&firebase.firestore){try{db=firebase.firestore();
+if(fbOk&&firebase.firestore){try{db=firebase.firestore();try{db.enablePersistence({synchronizeTabs:true}).catch(function(){})}catch(e){}
  db.collection("films").orderBy("createdAt").onSnapshot(loadRemote,function(){hideSpl()})}catch(e){}}
 $("fG").innerHTML=G.slice(1).map(function(g){return'<option value="'+g+'">'+g+'</option>'}).join("");
 /* fixed: film edit id is now fEd (it no longer clashes with the profile editId) */
@@ -1027,7 +1041,7 @@ $("mOn").onchange=setM;$("mSave").onclick=setM;
 render();
 })();
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=3').catch(function(){});});}
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=4').catch(function(){});});}
 /* ===== server switch + comments ===== */
 var _p4=play;play=function(){_p4();var m=M[cur];$("srv").style.display=(m&&m[8]&&m[13])?"flex":"none"};
 $("dPlay").onclick=play;
@@ -1194,6 +1208,58 @@ document.getElementById("seg").onclick=function(e){var b=e.target.closest("butto
 document.getElementById("clrCW").onclick=function(){if(confirm("بەردەوامبوون لە بینین پاک بکرێتەوە؟")){try{localStorage.removeItem(pk())}catch(e){}render();toast("پاککرایەوە")}};
 var _r=render;render=function(){var r=_r.apply(this,arguments);try{pst()}catch(e){}return r};
 pst();seg()})();
+</script>
+<style>
+@keyframes shm{to{background-position:-200% 0}}
+.hero:has(#hT:empty){min-height:250px;background:linear-gradient(110deg,var(--card) 30%,rgba(255,255,255,.08) 50%,var(--card) 70%) 0 0/200% 100%;animation:shm 1.3s linear infinite}
+.hero:has(#hT:empty) .in,.hero:has(#hT:empty) .himg,.hero:has(#hT:empty) .hdots{visibility:hidden}
+.hero:has(#hT:empty)::before,.hero:has(#hT:empty)::after{display:none}
+.sk .fp{background:linear-gradient(110deg,var(--card) 30%,rgba(255,255,255,.08) 50%,var(--card) 70%) 0 0/200% 100%!important;animation:shm 1.3s linear infinite;box-shadow:none!important}
+.sk .fp::before,.sk .fp::after,.sk .ftt,.sk .fgn{display:none}
+</style>
+<script>
+/* ===== CHAW speed patch ===== */
+(function(){
+var LD=false,BU={},BZ={},SK="",i;
+for(i=0;i<4;i++)SK+='<div class="card fc sk"><div class="fp"></div></div>';
+setTimeout(function(){LD=true;try{render()}catch(e){}},8000);
+setTimeout(hideSpl,Math.max(0,2200-(Date.now()-_spT0)));
+
+/* base64 -> blob URL (یەک جار، نەک لە هەموو ڕیزێکدا دووبارە) */
+function pUrl(id,p){if(!p||p.indexOf("data:")!==0)return p;var k=id+":"+p.length;if(BU[k])return BU[k];
+ try{var s=p.indexOf(","),mt=p.slice(5,p.indexOf(";")),b=atob(p.slice(s+1)),n=b.length,u=new Uint8Array(n);
+ for(var j=0;j<n;j++)u[j]=b.charCodeAt(j);
+ var url=URL.createObjectURL(new Blob([u],{type:mt||"image/jpeg"}));BZ[url]=p.length;return BU[k]=url}catch(e){return p}}
+function cv(){for(var j=0;j<M.length;j++){var m=M[j];if(m&&m[7]&&m[7].indexOf("data:")===0)m[7]=pUrl(m[9],m[7])}}
+
+var _r=render;render=function(){cv();if(!LD&&M.length)LD=true;return _r.apply(this,arguments)};
+var _f=fill;fill=function(id,list){if(!LD&&!list.length){var e=$(id);if(e&&e._h!==SK){e._h=SK;e.innerHTML=SK}return}return _f(id,list)};
+var _s=stats;stats=function(){if(!LD){$("pst").textContent="";$("hst").textContent="";return}return _s()};
+
+/* وەرگێڕان تەنها کاتێک پێویستە کە زمان کوردی نییە */
+var _t=tr,pl="ckb";tr=function(){if(LG=="ckb"&&pl=="ckb")return;pl=LG;return _t()};
+
+/* پۆستەری نوێ: بچووک و خێرا (<150KB) */
+$("fPf").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();
+ r.onload=function(){var im=new Image();im.onload=function(){var S=[700,600,500,420],d="";
+  for(var j=0;j<S.length;j++){var k=Math.min(1,S[j]/Math.max(im.width,im.height)),c=document.createElement("canvas");
+   c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);var x=c.getContext("2d");x.imageSmoothingQuality="high";
+   x.drawImage(im,0,0,c.width,c.height);d=c.toDataURL("image/jpeg",.82);if(d.length<150000)break}
+  fImg=d;$("fPrev").src=fImg};im.src=r.result};r.readAsDataURL(f);this.value=""};
+
+/* دوگمەی بچووککردنەوەی پۆستەرە کۆنەکان (لە بەشی بەڕێوەبەر) */
+var ab=document.createElement("button");ab.className="btn g";ab.style.margin="10px 16px";ab.textContent="کەمکردنەوەی قەبارەی پۆستەرەکان";
+var fl=$("fList");fl.parentNode.insertBefore(ab,fl);
+ab.onclick=function(){if(!db)return;var q=remote.filter(function(m){return BZ[m[7]]>200000});
+ if(!q.length){fm("هەموو پۆستەرەکان بچووکن ✓");return}
+ var n=0;(function nx(){var m=q[n];if(!m){fm("✓ تەواو بوو: "+n+" پۆستەر بچووککرایەوە");return}
+  fm("چاوەڕێ بکە "+(n+1)+"/"+q.length);var im=new Image();
+  im.onload=function(){var k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement("canvas");
+   c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+   db.collection("films").doc(m[9]).update({poster:c.toDataURL("image/jpeg",.8)}).then(function(){n++;nx()}).catch(function(){fm("هەڵە ڕوویدا")})};
+  im.onerror=function(){n++;nx()};im.src=m[7]})()};
+render();
+})();
 </script>
 </body>
 </html>
