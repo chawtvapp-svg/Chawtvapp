@@ -1041,7 +1041,7 @@ $("mOn").onchange=setM;$("mSave").onclick=setM;
 render();
 })();
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=4').catch(function(){});});}
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=5').catch(function(){});});}
 /* ===== server switch + comments ===== */
 var _p4=play;play=function(){_p4();var m=M[cur];$("srv").style.display=(m&&m[8]&&m[13])?"flex":"none"};
 $("dPlay").onclick=play;
@@ -1261,5 +1261,48 @@ ab.onclick=function(){if(!db)return;var q=remote.filter(function(m){return BZ[m[
 render();
 })();
 </script>
+<style>
+h3{display:flex;align-items:center;gap:8px}
+h3::before{content:"";flex:none;width:4px;height:16px;border-radius:4px;background:var(--p);box-shadow:0 0 10px rgba(var(--rgb),.6)}
+#gr .row{content-visibility:auto;contain-intrinsic-size:auto 250px}
+.hero::before{filter:blur(18px) saturate(1.6) brightness(.8)!important}
+.fch{display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none}
+.rnd{margin:4px 16px 14px;width:calc(100% - 32px)}
+.oft{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);inset-inline:16px;z-index:100002;margin:auto;max-width:360px;padding:8px 14px;border-radius:99px;background:#b3261e;color:#fff;font-size:13px;text-align:center;transform:translateY(-160%);transition:transform .35s;pointer-events:none}
+.oft.on{transform:none}
+</style>
+<script>
+/* ===== CHAW v4: features + fixes ===== */
+(function(){
+var ty="هەموو",so="new";
+var SO=[["new","نوێترین"],["rate","بەرزترین هەڵسەنگاندن"],["year","ساڵ"]];
+/* alert ی ناشرین -> toast */
+window.alert=function(m){toast(String(m))};
+/* فیلمەکان: فلتەر + ڕیزکردن + هەڵبژاردنی ڕێکەوت */
+var fv=$("films"),fa=$("all"),bar=document.createElement("div"),rb=document.createElement("button");
+bar.className="fch";rb.className="btn g rnd";rb.textContent="🎲 فیلمێک بۆ من هەڵبژێرە";
+fv.insertBefore(bar,fa);fv.insertBefore(rb,bar);
+function drawBar(){var h="";["هەموو","فیلم","زنجیرە"].forEach(function(t){h+='<div class="chip glass'+(t==ty?" on":"")+'" data-t="'+t+'">'+t+'</div>'});
+ SO.forEach(function(s){h+='<div class="chip glass'+(s[0]==so?" on":"")+'" data-s="'+s[0]+'">'+s[1]+'</div>'});bar.innerHTML=h}
+bar.onclick=function(e){var c=e.target.closest(".chip");if(!c)return;if(c.dataset.t)ty=c.dataset.t;if(c.dataset.s)so=c.dataset.s;drawBar();render()};
+rb.onclick=function(){if(M.length)open_(Math.floor(Math.random()*M.length))};
+var _f=fill;fill=function(id,list){
+ if(id=="all"){list=list.filter(function(i){return ty=="هەموو"||M[i][10]==ty}).sort(function(a,b){
+  return so=="rate"?num(M[b][4])-num(M[a][4]):so=="year"?num(M[b][2])-num(M[a][2]):b-a})}
+ return _f(id,list)};
+drawBar();
+/* گەڕان: debounce */
+var dt;$("q").oninput=function(){clearTimeout(dt);dt=setTimeout(doSearch,120)};
+/* دوگمەی گەڕانەوەی مۆبایل/ئایفۆن */
+var BK={aus:"abk",lgs:"lbk",pfs:"pbk",adm:"admBk",det:"bk"},was={};
+Object.keys(BK).forEach(function(id){var e=$(id);new MutationObserver(function(){var on=e.classList.contains("on");if(on&&!was[id])history.pushState({s:id},"");was[id]=on}).observe(e,{attributes:true,attributeFilter:["class"]})});
+addEventListener("popstate",function(){var o=["aus","lgs","pfs","adm","det"];for(var j=0;j<o.length;j++)if($(o[j]).classList.contains("on")){$(BK[o[j]]).click();return}});
+/* ئاگادارکردنەوەی ئۆفلاین */
+var of=document.createElement("div");of.className="oft";of.textContent="ئینتەرنێت نییە";document.body.appendChild(of);
+function oc(){of.classList.toggle("on",!navigator.onLine)}addEventListener("online",oc);addEventListener("offline",oc);oc();
+render();
+})();
+</script>
+
 </body>
 </html>
